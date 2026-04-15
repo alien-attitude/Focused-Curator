@@ -6,7 +6,6 @@
     <title>FocusedCurator</title>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -18,107 +17,88 @@
         <li><a href="#" data-tab="history">History</a></li>
     </ul>
     <div class="nav-right">
-        <button class="nav-icon-btn" title="Settings" id="settingsBtn">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <button class="nav-icon-btn" title="Settings" aria-label="Settings">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
         </button>
-        <div class="avatar">🎯</div>
+        <div class="avatar" role="button" tabindex="0" aria-label="User menu">🎯</div>
     </div>
 </nav>
 
 <main>
-    <!-- TASKS VIEW -->
     <div id="tasks-view">
         <section class="hero">
             <div class="hero-left">
                 <p class="hero-eyebrow">Deep Work Session</p>
-                <h1 class="hero-title">
-                    Curating the
-                    <span class="hero-title-italic">Moment.</span>
-                </h1>
+                <h1 class="hero-title">Curating the<span class="hero-title-italic">Moment.</span></h1>
                 <p class="hero-sub">Editorial precision for your daily workflow. Reject the noise, embrace the focus.</p>
             </div>
-
             <div class="hero-right">
                 <div class="panel-header">
                     <span class="panel-title">Your Tasks</span>
-                    <button class="add-task-btn" id="openModalBtn">
-                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <button class="add-task-btn" id="openModalBtn" aria-label="Add new task">
+                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         Add Task
                     </button>
                 </div>
-                <div class="task-list" id="taskList"></div>
+                <div class="task-list" id="taskList" role="list" aria-label="Task list"></div>
             </div>
         </section>
     </div>
 
-    <!-- FOCUS VIEW -->
     <div id="focus-view">
         <p class="focus-msg">🎯 Focus Mode</p>
-        <p class="focus-sub">Eliminate distractions. Only your highest-priority task is shown here.</p>
-        <div id="focusTask" style="margin-top:32px; max-width:480px;"></div>
+        <p class="focus-sub">Your highest-priority pending task.</p>
+        <div class="task-list" id="focusTask" style="margin-top:32px;max-width:480px;" role="list"></div>
     </div>
 
-    <!-- HISTORY VIEW -->
     <div id="history-view">
         <p class="focus-msg">📋 History</p>
         <p class="focus-sub">Completed tasks are archived here.</p>
-        <div class="task-list" id="historyList" style="margin-top:32px; max-width:480px;"></div>
+        <div class="task-list" id="historyList" style="margin-top:32px;max-width:480px;" role="list"></div>
     </div>
 </main>
 
-<!-- ADD/EDIT MODAL -->
-<div class="modal-overlay" id="modalOverlay">
+<!-- ADD TASK MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Add new task">
     <div class="modal">
-        <p class="modal-title" id="modalTitle">New Task</p>
-
-        <div class="form-group">
-            <label class="form-label" for="taskTitle">Title</label>
-            <input class="form-input" id="taskTitle" placeholder="What needs to be done?" />
+        <p class="modal-title">New Task</p>
+        <div class="modal-form-group">
+            <label class="modal-label" for="mTitle">Title</label>
+            <input class="modal-input" id="mTitle" type="text" placeholder="What needs to be done?" autocomplete="off"/>
         </div>
-
-        <div class="form-group">
-            <label class="form-label" for="taskDesc">Description</label>
-            <textarea class="form-textarea" id="taskDesc" placeholder="Add context or details…"></textarea>
+        <div class="modal-form-group">
+            <label class="modal-label" for="mDesc">Description</label>
+            <textarea class="modal-textarea" id="mDesc" placeholder="Add context or details…"></textarea>
         </div>
-
-        <div class="form-row">
-            <div class="form-group" style="margin-bottom:0">
-                <label class="form-label" for="taskPriority">Priority</label>
-                <select class="form-select" id="taskPriority">
-                    <option value="high">High</option>
-                    <option value="medium">Medium</option>
-                    <option value="low">Low</option>
+        <div class="modal-row">
+            <div class="modal-form-group" style="margin:0">
+                <label class="modal-label" for="mPriority">Priority</label>
+                <select class="modal-select" id="mPriority">
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
                 </select>
             </div>
-            <div class="form-group" style="margin-bottom:0">
-                <label class="form-label" for="taskStatus">Status</label>
-                <select class="form-select" id="taskStatus">
-                    <option value="pending">Pending</option>
-                    <option value="in-progress">In Progress</option>
-                    <option value="done">Done</option>
-                </select>
+            <div class="modal-form-group" style="margin:0">
+                <label class="modal-label" for="mDue">Due Date</label>
+                <input class="modal-input" id="mDue" type="date"/>
             </div>
         </div>
-
-        <div class="form-row" style="margin-top:16px;">
-            <div class="form-group" style="margin-bottom:0">
-                <label class="form-label" for="taskDue">Due Date</label>
-                <input class="form-input" id="taskDue" type="date" />
-            </div>
-            <div class="form-group" style="margin-bottom:0">
-                <label class="form-label" for="taskTags">Tags (comma-sep)</label>
-                <input class="form-input" id="taskTags" placeholder="work, urgent" />
-            </div>
+        <div class="modal-form-group" style="margin-top:14px">
+            <label class="modal-label" for="mTags">Tags (comma-separated)</label>
+            <input class="modal-input" id="mTags" placeholder="work, urgent"/>
         </div>
-
         <div class="modal-actions">
-            <button class="btn-cancel" id="cancelBtn">Cancel</button>
-            <button class="btn-save" id="saveBtn">Save Task</button>
+            <button class="btn-cancel-modal" id="modalCancelBtn">Cancel</button>
+            <button class="btn-save-modal" id="modalSaveBtn">Add Task</button>
         </div>
     </div>
 </div>
+
+<script src="script.js" defer></script>
+
 </body>
 </html>
